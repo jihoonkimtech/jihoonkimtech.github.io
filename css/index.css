@@ -36,7 +36,7 @@
 }
 
 /* dark theme tokens shared by system preference and manual toggle */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         --bg: #131211;
         --bg-alt: #181715;
@@ -184,7 +184,7 @@ code {
     padding: 0 var(--gutter);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 720px), print {
     :root {
         --gutter: 28px;
     }
@@ -327,7 +327,7 @@ svg.lucide {
     display: none;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .i-sun {
         display: block;
     }
@@ -459,7 +459,7 @@ svg.lucide {
     align-items: center;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px), print {
     .hero {
         padding: 80px 0 56px;
     }
@@ -567,7 +567,7 @@ svg.lucide {
     overflow: hidden;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 820px), print {
     .stats {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -613,7 +613,7 @@ svg.lucide {
     border-bottom: 1px solid var(--border);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px), print {
     .section {
         padding: 96px 0;
     }
@@ -649,7 +649,7 @@ svg.lucide {
     gap: 24px;
 }
 
-@media (min-width: 980px) {
+@media (min-width: 980px), print {
     .stack-grid {
         grid-template-columns: minmax(0, 1fr) 300px;
         align-items: start;
@@ -677,7 +677,7 @@ svg.lucide {
 .layer:nth-child(4) { border-left-color: color-mix(in srgb, var(--accent) 55%, var(--bg)); }
 .layer:nth-child(5) { border-left-color: color-mix(in srgb, var(--accent) 40%, var(--bg)); }
 
-@media (min-width: 760px) {
+@media (min-width: 760px), print {
     .layer {
         grid-template-columns: 210px minmax(0, 1fr);
         grid-template-areas: "head skills" "head proof";
@@ -805,7 +805,7 @@ svg.lucide {
     margin-top: 28px;
 }
 
-@media (min-width: 980px) {
+@media (min-width: 980px), print {
     .feature {
         grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
         gap: 40px;
@@ -977,7 +977,7 @@ svg.lucide {
     margin: 22px 0 0;
 }
 
-@media (min-width: 560px) {
+@media (min-width: 560px), print {
     .kv {
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     }
@@ -1192,7 +1192,7 @@ svg.lucide {
     line-height: 1;
 }
 
-@media (max-width: 520px) {
+@media screen and (max-width: 520px) {
     .flow-row {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1236,7 +1236,7 @@ svg.lucide {
     margin: 22px 0 0;
 }
 
-@media (max-width: 460px) {
+@media screen and (max-width: 460px) {
     .split {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1256,7 +1256,7 @@ svg.lucide {
     gap: 14px;
 }
 
-@media (min-width: 520px) {
+@media (min-width: 520px), print {
     .chain {
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
         align-items: start;
@@ -1325,13 +1325,13 @@ svg.lucide {
     gap: 12px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
     .debug-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (min-width: 1040px) {
+@media (min-width: 1040px), print {
     .debug-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -1445,13 +1445,13 @@ svg.lucide {
     gap: 14px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
     .archive-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1000px), print {
     .archive-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -1580,13 +1580,13 @@ svg.lucide {
     gap: 12px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
     .awards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1000px), print {
     .awards {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -1604,7 +1604,7 @@ svg.lucide {
 }
 
 /* stack photo over text once there is room for columns */
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
     .award {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto 1fr;
@@ -1744,7 +1744,7 @@ svg.lucide {
     margin-bottom: 20px;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 760px), print {
     .edu-grid {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
@@ -1881,7 +1881,7 @@ svg.lucide {
     gap: 20px;
 }
 
-@media (min-width: 980px) {
+@media (min-width: 980px), print {
     .exp-grid {
         grid-template-columns: minmax(0, 1fr) 320px;
         align-items: start;
@@ -1927,7 +1927,7 @@ svg.lucide {
     border: 2px solid var(--accent);
 }
 
-@media (min-width: 680px) {
+@media (min-width: 680px), print {
     .t-item {
         grid-template-columns: 150px minmax(0, 1fr);
         gap: 16px;
@@ -2079,36 +2079,86 @@ svg.lucide {
     }
 }
 
-/* print keeps content readable for recruiters who save a pdf */
+/* pdf export: desktop layout scaled onto A4, every card shown, light colors kept */
+@page {
+    size: A4;
+    margin: 10mm 9mm 12mm;
+}
+
 @media print {
+    html {
+        zoom: 0.74;
+    }
+
+    body {
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
     .topbar,
     .filters,
     .hero-cta,
     .award-thumb .zoom,
     .footer,
-    .skip {
+    .skip,
+    .tl-hint,
+    .card-links,
+    .lightbox,
+    .tip,
+    #stack-toggle,
+    #stack-tiles {
         display: none !important;
+    }
+
+    /* the detailed list carries the usage notes that tooltips show on screen */
+    #stack-list[hidden] {
+        display: grid !important;
     }
 
     .a-card[hidden] {
         display: flex !important;
     }
 
-    body {
-        background: #fff;
-    }
-
     .section,
     .hero {
-        padding: 24px 0;
+        padding: 18px 0;
+        background: transparent;
+    }
+
+    .sec-head,
+    .glance-head,
+    .mini-title {
+        break-after: avoid;
     }
 
     .feature,
     .a-card,
     .d-card,
-    .award {
+    .award,
+    .tk-card,
+    .t-item,
+    .glance,
+    .spec,
+    tr {
         break-inside: avoid;
         box-shadow: none;
+    }
+
+    .tl-scroll {
+        overflow: visible;
+    }
+
+    /* big sections start on a fresh page so their headings never sit alone */
+    #stack,
+    #awards,
+    #featured,
+    #archive {
+        break-before: page;
+    }
+
+    a {
+        text-decoration: none;
     }
 }
 
@@ -2138,13 +2188,13 @@ svg.lucide {
     gap: 12px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
     .tk-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1000px), print {
     .tk-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -2252,7 +2302,7 @@ svg.lucide {
 }
 
 /* skill rows with level meter and usage */
-@media (min-width: 1000px) {
+@media (min-width: 1000px), print {
     .tk-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2346,7 +2396,7 @@ svg.lucide {
 }
 
 /* icon tile view of the stack */
-@media (min-width: 1000px) {
+@media (min-width: 1000px), print {
     .tk-grid-tiles {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -2406,7 +2456,7 @@ svg.lucide {
     color: var(--ic-d, var(--text));
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .tile-icon {
         color: var(--ic-d, var(--text));
     }
@@ -2556,13 +2606,13 @@ svg.lucide {
 }
 
 /* balance the tile cards: wide board card, full-width os row */
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
     .tk-grid-tiles .tk-full {
         grid-column: 1 / -1;
     }
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1000px), print {
     .tk-grid-tiles .tk-span2 {
         grid-column: span 2;
     }
@@ -2594,14 +2644,14 @@ svg.lucide {
     filter: invert(1) hue-rotate(180deg);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .tile-img-inv img {
         filter: invert(1) hue-rotate(180deg);
     }
 }
 
 /* full-width os row stretches its tiles instead of leaving a gap */
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
     .tk-full .tile-grid {
         grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
     }
@@ -2641,7 +2691,7 @@ svg.lucide {
     --tl-award: var(--accent-fill);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         --tl-edu: #3b82f6;
         --tl-mil: #06a6c4;
@@ -2850,7 +2900,7 @@ svg.lucide {
     color: var(--muted);
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
     .tl-hint::after {
         content: ' 옆으로 밀어서 전체를 볼 수 있습니다.';
     }

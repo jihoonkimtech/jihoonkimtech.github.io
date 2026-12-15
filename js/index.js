@@ -190,6 +190,85 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // pdf export: light theme, every archive card and loaded images while printing
+    let printState = null;
+    const prepPrint = () => {
+        if (printState) return;
+        const active = filters.find((f) => f.classList.contains('is-active'));
+        printState = {
+            theme: root.getAttribute('data-theme'),
+            title: document.title,
+            filter: active ? active.dataset.filter : 'all',
+        };
+        root.setAttribute('data-theme', 'light');
+        document.title = '김지훈_포트폴리오';
+        applyFilter('all');
+        hideTip();
+        document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+            img.loading = 'eager';
+        });
+    };
+    const endPrint = () => {
+        if (!printState) return;
+        if (printState.theme) root.setAttribute('data-theme', printState.theme);
+        else root.removeAttribute('data-theme');
+        document.title = printState.title;
+        applyFilter(printState.filter);
+        printState = null;
+    };
+    window.addEventListener('beforeprint', prepPrint);
+    window.addEventListener('afterprint', endPrint);
+
+    // wait briefly for lazy images so the saved pdf has every photo
+    const waitImages = (ms) => {
+        const pending = [...document.images].filter((img) => !img.complete);
+        const loads = pending.map((img) => new Promise((done) => {
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+        }));
+        return Promise.race([Promise.all(loads), new Promise((done) => window.setTimeout(done, ms))]);
+    };
+
+    // chrome stores webp losslessly in a pdf, so the button swaps in jpeg copies to keep the file small
+    const swapped = [];
+    const printSrc = (src) => src.replace(/\/assets\/(projects|awards|img)\/([^?#]+)\.webp$/, '/assets/print/$1/$2.jpg');
+    const useJpeg = () => {
+        document.querySelectorAll('img').forEach((img) => {
+            const from = img.currentSrc || img.src;
+            const to = printSrc(from);
+            if (to === from) return;
+            swapped.push({ img, src: img.getAttribute('src'), srcset: img.getAttribute('srcset') });
+            img.removeAttribute('srcset');
+            img.src = to;
+        });
+    };
+    const restoreImages = () => {
+        swapped.splice(0).forEach(({ img, src, srcset }) => {
+            if (srcset) img.setAttribute('srcset', srcset);
+            img.src = src;
+        });
+    };
+    window.addEventListener('afterprint', restoreImages);
+
+    document.querySelectorAll('[data-pdf]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            prepPrint();
+            useJpeg();
+            await waitImages(5000);
+            // a missing jpeg copy falls back to the original image
+            const broken = swapped.filter(({ img }) => img.naturalWidth === 0);
+            if (broken.length) {
+                broken.forEach((item) => {
+                    swapped.splice(swapped.indexOf(item), 1);
+                    if (item.srcset) item.img.setAttribute('srcset', item.srcset);
+                    item.img.src = item.src;
+                });
+                await waitImages(3000);
+            }
+            window.print();
+        });
+    });
+
     // award photo and certificate lightbox built on the native dialog element
     const box = document.getElementById('lightbox');
     if (box && typeof box.showModal === 'function') {
