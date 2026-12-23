@@ -2688,6 +2688,7 @@ svg.lucide {
     --tl-edu: #2563eb;
     --tl-mil: #0891b2;
     --tl-cert: #7c3aed;
+    --tl-ip: #047857;
     --tl-award: var(--accent-fill);
 }
 
@@ -2696,6 +2697,7 @@ svg.lucide {
         --tl-edu: #3b82f6;
         --tl-mil: #06a6c4;
         --tl-cert: #8b5cf6;
+        --tl-ip: #10b981;
     }
 }
 
@@ -2703,6 +2705,7 @@ svg.lucide {
     --tl-edu: #3b82f6;
     --tl-mil: #06a6c4;
     --tl-cert: #8b5cf6;
+    --tl-ip: #10b981;
 }
 
 .glance {
@@ -2751,6 +2754,7 @@ svg.lucide {
 .tl-edu { --c: var(--tl-edu); }
 .tl-mil { --c: var(--tl-mil); }
 .tl-cert { --c: var(--tl-cert); }
+.tl-ip { --c: var(--tl-ip); }
 .tl-award { --c: var(--tl-award); }
 
 .tl-scroll {
@@ -2966,4 +2970,74 @@ svg.lucide {
 
 .stat-break > span + span::before {
     display: none;
+}
+
+/* resume page: embedded pdf with open and download actions */
+.doc-page {
+    padding: 40px 0 64px;
+}
+
+.doc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-bottom: 20px;
+}
+
+.doc-head .sec-head {
+    margin-bottom: 0;
+}
+
+.doc-head .sec-sub {
+    margin-top: 8px;
+}
+
+.doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.doc-frame {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.doc-frame object {
+    display: block;
+    width: 100%;
+    height: max(640px, calc(100vh - 220px));
+    border: 0;
+}
+
+.doc-fallback {
+    display: grid;
+    place-items: center;
+    gap: 12px;
+    min-height: 320px;
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--text-2);
+}
+
+.doc-fallback p {
+    margin: 0;
+}
+
+.doc-meta {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+@media screen and (max-width: 720px) {
+    .doc-frame object {
+        height: 70vh;
+        min-height: 480px;
+    }
 }

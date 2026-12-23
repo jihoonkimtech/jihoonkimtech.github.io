@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>김지훈 | 포트폴리오 PDF</title>
+  <meta name="description" content="임베디드 SW 개발자 김지훈의 포트폴리오를 A4 PDF로 보고 내려받을 수 있습니다.">
+  <meta name="author" content="김지훈 (Jihoon Kim)">
+  <meta property="og:title" content="김지훈 | 포트폴리오 PDF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://jihoonkimtech.github.io/resume/">
+  <meta property="og:image" content="https://jihoonkimtech.github.io/assets/img/work.webp">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <script>
+    // apply saved or system theme before first paint
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/index.css">
+  <script defer src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="포트폴리오 사이트로">
+        <span class="brand-mark mono">JK</span>
+        <span class="brand-name">김지훈</span>
+      </a>
+      <nav class="nav" aria-label="페이지">
+        <a class="nav-link" href="../">포트폴리오 사이트</a>
+        <a class="nav-link is-active" href="./" aria-current="page">PDF</a>
+      </nav>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크 모드" aria-pressed="false">
+        <i data-lucide="moon" class="i-moon" aria-hidden="true"></i>
+        <i data-lucide="sun" class="i-sun" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="doc-page">
+    <div class="wrap">
+      <div class="doc-head">
+        <header class="sec-head">
+          <p class="sec-kicker mono">PORTFOLIO · PDF</p>
+          <h1 class="sec-title">포트폴리오</h1>
+          <p class="sec-sub">사이트 내용을 A4 한 권으로 정리한 PDF입니다.</p>
+        </header>
+        <div class="doc-actions">
+          <a class="btn" href="../assets/pdf/김지훈_포트폴리오.pdf" target="_blank" rel="noopener"><i data-lucide="external-link" aria-hidden="true"></i>새 탭에서 열기</a>
+          <a class="btn btn-primary" href="../assets/pdf/김지훈_포트폴리오.pdf" download="김지훈_포트폴리오.pdf"><i data-lucide="download" aria-hidden="true"></i>다운로드</a>
+        </div>
+      </div>
+
+      <div class="doc-frame">
+        <object data="../assets/pdf/김지훈_포트폴리오.pdf#view=FitH" type="application/pdf" aria-label="김지훈 포트폴리오 PDF">
+          <div class="doc-fallback">
+            <p>이 브라우저에서는 PDF를 페이지 안에서 보여 줄 수 없습니다.</p>
+            <a class="btn" href="../assets/pdf/김지훈_포트폴리오.pdf" target="_blank" rel="noopener"><i data-lucide="external-link" aria-hidden="true"></i>새 탭에서 열기</a>
+          </div>
+        </object>
+      </div>
+      <p class="doc-meta mono">A4 · 16쪽 · 2026.12 기준</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Jihoon Kim</span>
+      <a href="../" class="to-top"><i data-lucide="arrow-left" aria-hidden="true"></i>포트폴리오 사이트</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) window.lucide.createIcons();
+      var root = document.documentElement;
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+      var toggle = document.getElementById('theme-toggle');
+      // explicit choice overrides the system preference, same as the main page
+      toggle.addEventListener('click', function () {
+        var forced = root.getAttribute('data-theme');
+        var dark = forced ? forced === 'dark' : systemDark.matches;
+        var next = dark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    });
+  </script>
+</body>
+</html>

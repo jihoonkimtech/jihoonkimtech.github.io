@@ -250,24 +250,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('afterprint', restoreImages);
 
-    document.querySelectorAll('[data-pdf]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-            prepPrint();
-            useJpeg();
-            await waitImages(5000);
-            // a missing jpeg copy falls back to the original image
-            const broken = swapped.filter(({ img }) => img.naturalWidth === 0);
-            if (broken.length) {
-                broken.forEach((item) => {
-                    swapped.splice(swapped.indexOf(item), 1);
-                    if (item.srcset) item.img.setAttribute('srcset', item.srcset);
-                    item.img.src = item.src;
-                });
-                await waitImages(3000);
-            }
-            window.print();
-        });
-    });
+    const exportPdf = async () => {
+        prepPrint();
+        useJpeg();
+        await waitImages(5000);
+        // a missing jpeg copy falls back to the original image
+        const broken = swapped.filter(({ img }) => img.naturalWidth === 0);
+        if (broken.length) {
+            broken.forEach((item) => {
+                swapped.splice(swapped.indexOf(item), 1);
+                if (item.srcset) item.img.setAttribute('srcset', item.srcset);
+                item.img.src = item.src;
+            });
+            await waitImages(3000);
+        }
+        window.print();
+    };
+    document.querySelectorAll('[data-pdf]').forEach((btn) => btn.addEventListener('click', exportPdf));
+    // opening the site with ?pdf starts the export, used to rebuild assets/pdf
+    if (new URLSearchParams(window.location.search).has('pdf')) {
+        if (document.readyState === 'complete') exportPdf();
+        else window.addEventListener('load', exportPdf, { once: true });
+    }
 
     // award photo and certificate lightbox built on the native dialog element
     const box = document.getElementById('lightbox');
